@@ -66,6 +66,7 @@
 | S.No         | LeetCode Link     | Problem Solution |
 |--------------|-----------|------------|
 | 1 | [valid_parentheses](https://leetcode.com/problems/valid-parentheses)      | [valid_parentheses](https://github.com/niksha93/go_programing/tree/master/leet_code/valid_parentheses)    |
+| 2 | [implement_queue_using_stacks](https://leetcode.com/problems/implement-queue-using-stacks)      | [implement_queue_using_stacks](https://github.com/niksha93/go_programing/tree/master/leet_code/implement_queue_using_stackss)    |
 
 8. Linked List
 
@@ -171,7 +172,7 @@
 
 
 r-30,37,963
-p-45
+p-46
 
 
 
