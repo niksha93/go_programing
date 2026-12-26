@@ -1,5 +1,7 @@
 package main
 
+import "fmt"
+
 type Node[T any] struct {
 	data  T
 	left  *Node[T]
@@ -14,5 +16,7 @@ func main() {
 	root := Node[int]{data: 5}
 	root.left = left
 	root.right = right
+
+	fmt.Println(root)
 
 }

@@ -39,4 +39,15 @@ func main() {
 	root.right = right
 
 	root.PreOrderTraversal()
+	fmt.Println()
+	root.preOrder()
+}
+
+func (r *TreeNode[T]) preOrder() {
+	if r == nil {
+		return
+	}
+	fmt.Print("[", r.data, "]")
+	r.left.preOrder()
+	r.right.preOrder()
 }

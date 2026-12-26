@@ -50,3 +50,28 @@ func IsPalindromeOptimal(s string) bool {
 	}
 	return true
 }
+
+func IsPalindromeOptimal1(s string) bool {
+
+	for i, j := 0, len(s)-1; i < len(s) && j >= 0; {
+
+		if isLetterOrNumber(rune(s[i])) {
+			i = i + 1
+		}
+		if isLetterOrNumber(rune(s[j])) {
+			j = j - 1
+		}
+
+		if unicode.ToLower(rune(s[i])) != unicode.ToLower(rune(s[j])) {
+			return false
+		}
+		i = i + 1
+		j = j - 1
+	}
+	return true
+
+}
+
+func isLetterOrNumber(r rune) bool {
+	return !unicode.IsLetter(r) && !unicode.IsNumber(r)
+}

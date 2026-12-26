@@ -51,325 +51,320 @@ Binary trees are usually grouped into **structural shapes** (how nodes fill the 
 * **Binary Heap (Min-Heap / Max-Heap):** A complete binary tree where each parent is smaller (min) or larger (max) than its children; powers priority queues.
 
 
+# Trees in Data Structures
 
-## Part:1
+## Part 1: Introduction & Terminologies
 
-1)Diffrence between Linear and hierarchical data structure
-2)What is a tree
-3)Basic terminologgies used in tree (root,parent,ancestor,descendant,sibling,depth,height,skew,tree)
+### Topics Covered
+1. Difference between Linear and Hierarchical data structures
+2. What is a Tree?
+3. Basic terminologies used in trees (root, edge, leaf, sibling, ancestor, descendant, depth, height, skew tree)
 
-1.1)Linear data Structure 
+---
 
-Arrays
-Linked List
-Stack
-Queue
+### 1. Linear vs. Hierarchical Data Structures
 
-1.2)Hierarchical data Structure
-Tree
+* **Linear Data Structures:** Elements are arranged sequentially.
+  * Arrays
+  * Linked Lists
+  * Stacks
+  * Queues
+* **Hierarchical Data Structures:** Elements are arranged in a parent-child hierarchy.
+  * Trees
 
-2) What is tree
+---
 
-2.1) Similar to Linked list but instead of each node pointing to a simply to next node in a linear fashion; each node points to a number of nodes
-2.2) Non linear data strucuture 
-2.3) Used to represent hierarchial data
+### 2. What is a Tree?
 
-3) Terminologies
+* Similar to a linked list, except instead of each node pointing to a single next node linearly, each node can point to multiple nodes.
+* A **non-linear** data structure.
+* Used to represent **hierarchical** data.
 
-3.1) Root : It is the node that has no parent
-3.2) Edge : It is a link from parent to its child
-3.3) Leaf nodes : Nodes with no children
-3.4) Sibling : Childern of same parent
-3.5) Ancestors  : node P is an ancestor Q ,if there is a path from root to Q such that P appears in the path
+---
+
+### 3. Basic Terminologies
+
+* **Root:** The topmost node in a tree that has no parent.
+* **Edge:** The link connecting a parent node to its child node.
+* **Leaf Node:** A node with no children.
+* **Sibling:** Nodes that share the same parent.
+* **Ancestor:** Node `P` is an ancestor of node `Q` if `P` appears on the path from the root to `Q`.
+
+  ```text
+         root
+          |
+          P
+        /   \
+       Q     Q
+           /   \
+          Q     Q
+  ```
+
+* **Descendant:** If node `P` is an ancestor of `Q`, then `Q` is a descendant of `P`.
+* **Depth:** The length (number of edges) of the path from the root to a given node.
+* **Height:** The length (number of edges) of the longest path from a given node down to a leaf node.
+
+  ```text
+             25
+          /      \
+        20        30
+       /  \      /  \
+     18    22  28    70
+          /  \
+        21    24
+  ```
+
+  * **Depth of node `22`:** `2` (`25 -> 20 -> 22`)
+  * **Height of node `22`:** `1` (`22 -> 21` or `22 -> 24`)
+
+* **Skewed Trees:** A tree where every node has only a left child (**Left-Skewed Tree**) or only a right child (**Right-Skewed Tree**).
+
+---
+
+## Part 2: Binary Trees
+
+### Topics Covered
+1. What is a Binary Tree?
+2. Types of Binary Trees
+3. Properties of Binary Trees
+4. Structure of a Binary Tree
+
+---
+
+### 1. What is a Binary Tree?
+
+A binary tree is a tree in which each parent node has **at most 2 children** (i.e., `0`, `1`, or `2` children).
+
+```text
+         1
+       /   \
+      2     3
+           / \
+          4   5
+         /     \
+        6       7
 ```
-       root
-    P
-Q      Q  
-     Q    Q
-```
-3.6) Descendants : node P is an ancestor of Q
-Q is a descendant of P
-3.6) Depth : Lenth of path from root to node
-```
-           25
-    20            30
-18       22     28     70
-     21     24
-```
-depth of node 22 is 2: (25->20->22)     
-3.7) Height :  Lenth of path from that node to deepest node
-height of node 22 is 2:(22->21 and 24)
-3.8) Skew trees
-a tree that has only left or only right nodes are called left skew tree and right skew tree
 
+---
 
+### 2. Types of Binary Trees
 
-## Part:2
+#### Strict (Proper) Binary Tree
+Each node has either exactly **2 children** or **0 children** (no node has just 1 child).
 
-1) What is binary tree
-2) Types of Binary tree
-3) Properties of Binary tree
-4) Structure of Binary tree
-
-1)  What is binary tree
-
-Binary trees are the one in which a parent node have at most 2 children . i.e, either 0,1,2 children only
-
-```
-             1
-      2              3
-                  4     5
-               6     7
-
-```
-
-2) Types of binary tree
-
-2.1) Strict 
-2.2) Full/perfect
-2.3) Complete
-
-2.1) Strict Binay tree
-Each node has exactly 2 child nodes or no nodes
-
-```
-   1
-2     3
+```text
+    1
+   / \
+  2   3
+     / \
     4   5
+   / \
   6   7
 ```
 
-2.2) Full/perfect Binay tree
-Each node has exactly 2 children and the leaf nodes are at same level
+#### Full / Perfect Binary Tree
+Every internal node has exactly **2 children**, and all leaf nodes are at the **same level**.
 
-```
+```text
          1
-    2        3
- 4     5   6    7
+       /   \
+      2     3
+     / \   / \
+    4   5 6   7
 ```
 
-2.3) Complete Binay tree
-Every level except possibility last are completely filled and all the node are as far left as possible
+#### Complete Binary Tree
+Every level, except possibly the last, is completely filled, and all nodes in the last level are as far **left** as possible.
 
-```
+```text
            1
-      2        3
-   4     5   6    7
-8    9
-
+         /   \
+        2     3
+       / \   / \
+      4   5 6   7
+     / \
+    8   9
 ```
-maximum number of nodes at a level are 2nd level
-level 0 : 2^0 = 1 
-level 1 : 2^1 = 2
-level 2 : 2^2 = 4
 
-Example:
-```
+#### Balanced Binary Tree
+The difference between the height of the left subtree and the right subtree for every node is at most `k` (usually `1`).
+
+$$\vert{}\text{leftHeight} - \text{rightHeight}\vert{} \le 1$$
+
+```text
            1
-      2        3
-   4     5   6    7
-
+         /   \
+        2     3
+       /     / \
+      4     6   7
+     / \
+    8   9
 ```
 
-Maximum number of nodes in a tree: 2^(h+1)-1 -> 2^3-1=7
+---
 
-Maximum height of tree given n node : log2(n+1)-1 -> log2(7+1)-1=2
+### 3. Properties of Binary Trees
 
-heights
+* **Maximum number of nodes at level $i$:** $2^i$
+  * Level 0: $2^0 = 1$
+  * Level 1: $2^1 = 2$
+  * Level 2: $2^2 = 4$
+* **Height convention:**
+  * `null` (empty tree) $\rightarrow$ height = `-1`
+  * Single node (`1`) $\rightarrow$ height = `0`
+  * Root with 1 level of children $\rightarrow$ height = `1`
+* **Maximum number of nodes in a binary tree of height $h$** (also the exact node count of a **Full/Perfect** binary tree):
+  $$2^{h+1} - 1$$
+  *Example (for $h = 2$):* $2^3 - 1 = 7$ nodes.
+* **Number of nodes in a Complete binary tree of height $h$:**
+  Between $2^h$ and $2^{h+1} - 1$.
+* **Minimum height of a binary tree with $n$ nodes:**
+  $$\log_2(n + 1) - 1 \quad \text{or} \quad \lfloor \log_2(n) \rfloor$$
+  *Example (for $n = 7$):* $\log_2(7 + 1) - 1 = 2$.
+
+---
+
+### 4. Structure of a Binary Tree
+
+```text
+          (root)
+           data
+         /      \
+      left      right
+ (left node)  (right node)
 ```
-null -> height = -1
-```
-```
-1 -> height = 0
-```
-```
- 1    -> height =1
-2 3
-``` 
 
-Balanced Binary tree
-
-difference between height of left and right subtree is not more than k ( mostly 1)
-
-leftHeight - RightHeight = 1
-
-```
-             1
-         2      3
-      4      6     7
-   8     9
-```
-
-3) Properties of Binary tree
-
-3.1) Number of nodes in a full/perfect binary tree : 2^(n+1)-1
-3.2) Number of nodes in a complete binary tree are between 2^n and 2^(n+1)-1
-3.3) Minimum height of a binary tree is log2(n+1)-1 Or Floor (log2(n+1))
-
-4) Structure of Binary tree
-
-```                     (root)
-                        data
-       left                                        right
- (pointer to left node)                   (pointer to right node) 
-
-```
-In Go 
-```
-type TreeNode struct{
-left   *TreeNode
-right  *TreeNode
-data int64
+**Go:**
+```go
+type TreeNode struct {
+    left  *TreeNode
+    right *TreeNode
+    data  int64
 }
 ```
-In Java
-```
-class TreeNode{
+
+**Java:**
+```java
+class TreeNode {
     int data;
     TreeNode left;
     TreeNode right;
 }
 ```
 
-## Part3
+---
 
+## Part 3: Binary Search Tree (BST)
 
-1) Binary Search Tree
-2) Properties of Binary Search Tree
+### 1. Introduction
 
+A **Binary Search Tree (BST)** is a binary tree organized so that for any given node, all values in its left subtree are smaller than the node's value, and all values in its right subtree are greater. It is primarily used to support fast binary search operations.
 
-1) Binary Search Introduction
+### 2. Properties of a BST
 
-Binary search tree is the type of binary tree in which the value of left child is always less than the right child
+1. The **left subtree** of a node contains only keys **less than** the node's key.
+2. The **right subtree** of a node contains only keys **greater than** the node's key.
+3. Both the left and right subtrees must also be **binary search trees**.
 
-It is mainly used in Binary search technique
-
-2) Properties of Binary Search Tree
-
-2.1) The left subtree of a node only contains key less than the nodes key
-2.2) The right subtree of a node only contains key greater than the nodes key
-2.3) Both right and left subtree must also be binary search tree
-
-```
-                    10
-              5          14
-          4     8    12      17       
+```text
+           10
+         /    \
+        5      14
+       / \    /  \
+      4   8  12  17
 ```
 
-## Part 4
+---
+## Part 4: Tree Traversal
 
-Tree Traversal
+### What is Tree Traversal?
 
-1) Inorder
-2) Preorder
-3) Postorder
+The process of visiting every node in a tree exactly once.
 
-What is tree traversal
+Starting from the root node, we can perform 3 operations:
+- **D:** Process the current node (Data)
+- **L:** Traverse the left subtree
+- **R:** Traverse the right subtree
 
-the process of visiting all the nodes of a tree
+### Possible Traversal Orders
+1. **LDR:** Left, Data, Right
+2. **LRD:** Left, Right, Data
+3. **DLR:** Data, Left, Right
+4. **DRL:** Data, Right, Left
+5. **RDL:** Right, Data, Left
+6. **RLD:** Right, Left, Data
 
-How can we visit nodes
+### Classification of Traversals
+1. **Preorder (DLR)** Traversal
+2. **Inorder (LDR)** Traversal
+3. **Postorder (LRD)** Traversal
+4. **Level-order Traversal** (Breadth-First Search / BFS)
 
-starting the root node; we can perform 3 operation
-1) Process current node ( we will call this opeartion as D)
-2) Traverse to the left child node (Lets call it;L)
-3) Traverse to the right child node (Lets call it:R)
+---
 
-How can we visit nodes?
+### Example Tree (Used in Parts 5–7)
 
-1)LDR : ProcessLeftTree,ProcessCurrent,ProcessRightTree
-2)LRD : ProcessLeftTree,ProcessRightTree,ProcessCurrent
-3)DLR : ProcessCurrent,ProcessLeftTree,ProcessRightTree
-4)DRL : ProcessCurrent,ProcessRightTree,ProcessLeftTree
-5)RDL : ProcessRightTree,ProcessCurrent,ProcessLeftTree
-6)RLD : ProcessRightTree,ProcessLeftTree,ProcessCurrent
-
-Classification of Traversal
-
-1) Preorder (DLR) Traversal
-2) Inorder  (LDR) Traversal
-3) Postorder (LRD) Traversal
-4) Level order Traversal (inspired by BFS of Graph traversal)
-
-Example : 
-``` 
-                               1
-                    2                    3
-            4               5    6                7
-
+```text
+           1
+         /   \
+        2     3
+       / \   / \
+      4   5 6   7
 ```
 
-Preorder Traversal
+---
 
-DLR
-```
-Step1) Process root 
-o/p : 1
-Step2)Process Left Tree
-2.1) 2,left,right
-o/p : 1,2
-2.2) process left(4)
-o/p : 1,2,4
-2.3) Process right (5)
-o/p : 1,2,4,5
-Step3) Process Right
-3.1) 3,left,right
-o/p : 1,2,4,5,3
-3.2) process left(6)
-o/p : 1,2,4,5,3,6
-3.3) Process right(7) 
-o/p : 1,2,4,5,3,6,7
+## Part 5: Preorder Traversal (`DLR`)
 
+```text
+Step 1) Process root (1)
+  o/p: 1
+Step 2) Process Left Subtree
+  2.1) Process 2 (D)       -> o/p: 1, 2
+  2.2) Process left (4)    -> o/p: 1, 2, 4
+  2.3) Process right (5)   -> o/p: 1, 2, 4, 5
+Step 3) Process Right Subtree
+  3.1) Process 3 (D)       -> o/p: 1, 2, 4, 5, 3
+  3.2) Process left (6)    -> o/p: 1, 2, 4, 5, 3, 6
+  3.3) Process right (7)   -> o/p: 1, 2, 4, 5, 3, 6, 7
 ```
 
-Inorder Traversal
-LDR
-```
-Step1) Process Left
-1.1) left,root,right -> left,2,right
-1.2) 4,2,right
-o/p : 4
-1.3) 2,right
-o/p : 4,2
-1.4) right(5)
-o/p : 4,2,5
-Step2) Process root(1)
-o/p: 4,2,5,1
-Step3) Process right
-3.1) right
-3.2)left(6),root,right
-o/p: 4,2,5,1,6
-3.3)root(3),right
-o/p: 4,2,5,1,6,3
-3.4)right(7)
-o/p: 4,2,5,1,6,3,7
+**Final Output:** `1, 2, 4, 5, 3, 6, 7`
 
+---
+
+## Part 6: Inorder Traversal (`LDR`)
+
+```text
+Step 1) Process Left Subtree
+  1.1) Left of 2 is 4      -> o/p: 4
+  1.2) Process 2 (D)       -> o/p: 4, 2
+  1.3) Process right (5)   -> o/p: 4, 2, 5
+Step 2) Process root (1)   -> o/p: 4, 2, 5, 1
+Step 3) Process Right Subtree
+  3.1) Left of 3 is 6      -> o/p: 4, 2, 5, 1, 6
+  3.2) Process 3 (D)       -> o/p: 4, 2, 5, 1, 6, 3
+  3.3) Process right (7)   -> o/p: 4, 2, 5, 1, 6, 3, 7
 ```
 
-Post Traversal
-LRD
-```
-Step1) Process Left
-1.1)left(4),right,root
-o/p: 4
-1.2)right,node
-o/p: 4,5
-1.3) node
-o/p: 4,5,2
-Step2) Process Right
-2.1)left(6),right,root
-o/p:4,5,2,6
-2.2)right,root
-o/p:4,5,2,6,7
-2.3)root(3)
-o/p:4,5,2,6,7,3
-Step3) Process root(1)
-o/p:4,5,2,6,7,3,1
+**Final Output:** `4, 2, 5, 1, 6, 3, 7`
 
+---
+
+## Part 7: Postorder Traversal (`LRD`)
+
+```text
+Step 1) Process Left Subtree
+  1.1) Left of 2 is 4      -> o/p: 4
+  1.2) Right of 2 is 5     -> o/p: 4, 5
+  1.3) Process 2 (D)       -> o/p: 4, 5, 2
+Step 2) Process Right Subtree
+  2.1) Left of 3 is 6      -> o/p: 4, 5, 2, 6
+  2.2) Right of 3 is 7     -> o/p: 4, 5, 2, 6, 7
+  2.3) Process 3 (D)       -> o/p: 4, 5, 2, 6, 7, 3
+Step 3) Process root (1)   -> o/p: 4, 5, 2, 6, 7, 3, 1
 ```
 
-
-
-
+**Final Output:** `4, 5, 2, 6, 7, 3, 1`
 
 

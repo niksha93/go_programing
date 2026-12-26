@@ -33,10 +33,34 @@ func (node *TreeNode[T]) LevelOrderTraversal() {
 			queue.Enqueue(currentNode.right)
 
 		}
-
 	}
 
 	fmt.Println(levelorder)
+
+}
+
+func (node *TreeNode[T]) BFS() {
+
+	bfs := []T{}
+
+	queue := Queue[T]{}
+
+	queue.Enqueue(node)
+
+	for len(queue.List) > 0 {
+		current := queue.Dequeue()
+
+		bfs = append(bfs, current.data)
+
+		if current.left != nil {
+			queue.Enqueue(current.left)
+		}
+		if current.right != nil {
+			queue.Enqueue(current.right)
+		}
+
+	}
+	fmt.Println(bfs)
 
 }
 
@@ -73,8 +97,8 @@ func main() {
 
 	root.left = left
 	root.right = right
-
-	root.LevelOrderTraversal()
+	fmt.Println()
+	root.BFS()
 
 	roots := TreeNode[string]{data: "data"}
 
@@ -93,6 +117,9 @@ func main() {
 	roots.left = lefts
 	roots.right = rights
 
+	fmt.Println()
+
 	roots.LevelOrderTraversal()
+	fmt.Println()
 
 }
