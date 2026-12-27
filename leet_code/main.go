@@ -6,6 +6,7 @@ import (
 	"Gorepo/go_code/leet_code/best_time_to_buy_and_sell_stock_ii"
 	"Gorepo/go_code/leet_code/binary_search"
 	"Gorepo/go_code/leet_code/check_if_array_is_sorted_and_rotated"
+	"Gorepo/go_code/leet_code/climbing_stairs"
 	"Gorepo/go_code/leet_code/container_with_most_water"
 	"Gorepo/go_code/leet_code/contains_duplicate"
 	"Gorepo/go_code/leet_code/delete_node_in_a_linked_list"
@@ -216,4 +217,7 @@ func main() {
 	for _, row := range result {
 		fmt.Println(row)
 	}
+
+	fmt.Println("waytOClimb", climbing_stairs.WaytOClimb(8))
+
 }

@@ -153,10 +153,11 @@
 | 1 | [reverse_integer](https://leetcode.com/problems/reverse-integer)      | [reverse_integer](https://github.com/niksha93/go_programing/tree/master/leet_code/reverse_integer)     |
 | 2 | [palindrome_number](https://leetcode.com/problems/palindrome-number)      | [palindrome_number](https://github.com/niksha93/go_programing/tree/master/leet_code/palindrome_number)     |
 
-22.  1D DP
+22.  1D Dynamic Programming
     
 | S.No         | LeetCode Link     | Problem Solution |
 |--------------|-----------|------------|
+| 1 | [climbing_stairs](https://leetcode.com/problems/climbing-stairs/)      | [climbing_stairs](https://github.com/niksha93/go_programing/tree/master/leet_code/climbing_stairs)     |
 
 23.  Multidimensional DP
     
@@ -168,6 +169,7 @@
 
 | S.No         | LeetCode Link     | Problem Solution |
 |--------------|-----------|------------|
+
 
 
 
