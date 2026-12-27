@@ -641,3 +641,168 @@ func (root *TreeNode[T]) PostOrderTraversal() {
 ```
 
 
+## Part 12: Iterative Post-Order Traversal (DFS — LRD)
+
+Iterative post-order traversal visits nodes in **Left → Right → Data** order using a **single stack** (`Stack[*TreeNode[T]]`) and a `lastVisited` pointer—matching the same `curr` / dive-left loop structure as `InOrderTraversal`.
+
+### Example Tree
+
+```text
+           1
+         /   \
+        2     3
+       / \   / \
+      4   5 6   7
+```
+
+### Step-by-Step Trace
+
+| Step | Action | `curr` after step | Stack (bottom → top) | `lastVisited` | `result` |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | Dive left from `1` → `2` → `4` | `nil` | `[1, 2, 4]` | `nil` | `[]` |
+| 2 | Peek `4` (no right), pop `4` | `nil` | `[1, 2]` | `4` | `[4]` |
+| 3 | Peek `2` (`5` != `lastVisited`), set `curr = 5`, dive left | `nil` | `[1, 2, 5]` | `4` | `[4]` |
+| 4 | Peek `5` (no right), pop `5` | `nil` | `[1, 2]` | `5` | `[4, 5]` |
+| 5 | Peek `2` (`5` == `lastVisited`), pop `2` | `nil` | `[1]` | `2` | `[4, 5, 2]` |
+| 6 | Peek `1` (`3` != `lastVisited`), set `curr = 3`, dive left to `6` | `nil` | `[1, 3, 6]` | `2` | `[4, 5, 2]` |
+| 7 | Peek `6` (no right), pop `6` | `nil` | `[1, 3]` | `6` | `[4, 5, 2, 6]` |
+| 8 | Peek `3` (`7` != `lastVisited`), set `curr = 7`, dive left | `nil` | `[1, 3, 7]` | `6` | `[4, 5, 2, 6]` |
+| 9 | Peek `7` (no right), pop `7` | `nil` | `[1, 3]` | `7` | `[4, 5, 2, 6, 7]` |
+| 10 | Peek `3` (`7` == `lastVisited`), pop `3` | `nil` | `[1]` | `3` | `[4, 5, 2, 6, 7, 3]` |
+| 11 | Peek `1` (`3` == `lastVisited`), pop `1` | `nil` | `[]` | `1` | `[4, 5, 2, 6, 7, 3, 1]` |
+
+**Final Output:** `[4 5 2 6 7 3 1]`
+
+### Complexity
+
+- **Time Complexity:** `O(n)` — each node is pushed and popped once.
+- **Space Complexity:** `O(h)` — stack holds at most one root-to-leaf path (`O(log n)` balanced, `O(n)` skewed).
+
+### Go Implementation
+
+```go
+func (root *TreeNode[T]) PostOrderTraversal() {
+	if root == nil {
+		return
+	}
+
+	var result []T
+	stack := Stack[*TreeNode[T]]{}
+	curr := root
+	var lastVisited *TreeNode[T]
+
+	for curr != nil || len(stack.Items) > 0 {
+		for curr != nil {
+			stack.PushItem(curr)
+			curr = curr.left
+		}
+
+		top, ok := stack.PeekItem()
+		if !ok {
+			break
+		}
+
+		if top.right != nil && lastVisited != top.right {
+			curr = top.right
+		} else {
+			node, ok := stack.PopItem()
+			if !ok {
+				break
+			}
+			result = append(result, node.data)
+			lastVisited = node
+		}
+	}
+
+	fmt.Println(result)
+}
+```
+
+
+## Part 13: Pre-Order, In-Order, and Post-Order in One Traversal (DFS)
+
+Collect **Pre-Order (`DLR`)**, **In-Order (`LDR`)**, and **Post-Order (`LRD`)** in a single iterative pass using one explicit `Stack[Pair[T]]`, where each entry tracks `(node, state)`:
+
+- `state == 1`: Record in **Pre-Order**, increment `state` to `2`, re-push `node`, then push `node.left` (`state = 1`).
+- `state == 2`: Record in **In-Order**, increment `state` to `3`, re-push `node`, then push `node.right` (`state = 1`).
+- `state == 3`: Record in **Post-Order** and do **not** re-push.
+
+### Example Tree
+
+```text
+           1
+         /   \
+        2     3
+       / \   / \
+      4   5 6   7
+```
+
+### Step-by-Step Trace (Key Transitions)
+
+| Popped `(node, state)` | Action | Re-pushed / Pushed | `pre` | `in` | `post` |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `(1, 1)` | `state` `1 → 2` | `(1, 2)`, `(2, 1)` | `[1]` | `[]` | `[]` |
+| `(2, 1)` | `state` `1 → 2` | `(2, 2)`, `(4, 1)` | `[1, 2]` | `[]` | `[]` |
+| `(4, 1)` | `state` `1 → 2` | `(4, 2)` | `[1, 2, 4]` | `[]` | `[]` |
+| `(4, 2)` | `state` `2 → 3` | `(4, 3)` | `[1, 2, 4]` | `[4]` | `[]` |
+| `(4, 3)` | Finalize `4` | None | `[1, 2, 4]` | `[4]` | `[4]` |
+| `(2, 2)` | `state` `2 → 3` | `(2, 3)`, `(5, 1)` | `[1, 2, 4]` | `[4, 2]` | `[4]` |
+| `…` | Continues through `5, 1, 3, 6, 7` | — | `[1 2 4 5 3 6 7]` | `[4 2 5 1 6 3 7]` | `[4 5 2 6 7 3 1]` |
+
+**Final Outputs:**
+- **Pre-Order:** `[1 2 4 5 3 6 7]`
+- **In-Order:** `[4 2 5 1 6 3 7]`
+- **Post-Order:** `[4 5 2 6 7 3 1]`
+
+### Complexity
+
+- **Time Complexity:** `O(n)` — each node enters and leaves the stack a constant number of times (3 states).
+- **Space Complexity:** `O(n)` — `O(h)` for the stack (`O(log n)` balanced, `O(n)` skewed), plus `O(n)` for each output slice.
+
+### Go Implementation
+
+```go
+type Pair[T any] struct {
+	node  *TreeNode[T]
+	state int // 1: pre, 2: in, 3: post
+}
+
+func (root *TreeNode[T]) PreInPostTraversal() (pre, inOrder, post []T) {
+	if root == nil {
+		return nil, nil, nil
+	}
+
+	stack := Stack[Pair[T]]{}
+	stack.PushItem(Pair[T]{node: root, state: 1})
+
+	for len(stack.Items) > 0 {
+		it, ok := stack.PopItem()
+		if !ok {
+			break
+		}
+
+		// Pre-order: increment 1 -> 2, push back, push left child.
+		if it.state == 1 {
+			pre = append(pre, it.node.data)
+			it.state++
+			stack.PushItem(it)
+
+			if it.node.left != nil {
+				stack.PushItem(Pair[T]{node: it.node.left, state: 1})
+			}
+		} else if it.state == 2 { // In-order: increment 2 -> 3, push back, push right child.
+			inOrder = append(inOrder, it.node.data)
+			it.state++
+			stack.PushItem(it)
+
+			if it.node.right != nil {
+				stack.PushItem(Pair[T]{node: it.node.right, state: 1})
+			}
+		} else { // Post-order: do not push back again.
+			post = append(post, it.node.data)
+		}
+	}
+
+	return pre, inOrder, post
+}
+```
