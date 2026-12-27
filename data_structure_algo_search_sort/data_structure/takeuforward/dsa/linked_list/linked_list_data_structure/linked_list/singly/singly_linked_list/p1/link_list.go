@@ -20,8 +20,6 @@ func (l *linklist) insertAtFront(n *nodeK) {
 
 }
 
-
-
 func (l *linklist) printData() {
 	h := l.head
 	for l.length != 0 {
