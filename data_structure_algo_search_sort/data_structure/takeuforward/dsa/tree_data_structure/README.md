@@ -367,4 +367,277 @@ Step 3) Process root (1)   -> o/p: 4, 5, 2, 6, 7, 3, 1
 
 **Final Output:** `4, 5, 2, 6, 7, 3, 1`
 
+---
+
+## Part 8: Level-Order Traversal (BFS)
+
+Level-order traversal (Breadth-First Search) visits nodes level by level from top to bottom, left to right, using a FIFO queue.
+
+### Example Tree
+
+```text
+           1
+         /   \
+        2     3
+       / \   / \
+      4   5 6   7
+```
+
+### Step-by-Step Trace
+
+| Step | Action | Queue State | Output So Far |
+| :--- | :--- | :--- | :--- |
+| 1 | Enqueue root (`1`) | `[1]` | `[]` |
+| 2 | Dequeue `1`, enqueue `2, 3` | `[2, 3]` | `[1]` |
+| 3 | Dequeue `2`, enqueue `4, 5` | `[3, 4, 5]` | `[1, 2]` |
+| 4 | Dequeue `3`, enqueue `6, 7` | `[4, 5, 6, 7]` | `[1, 2, 3]` |
+| 5 | Dequeue `4` | `[5, 6, 7]` | `[1, 2, 3, 4]` |
+| 6 | Dequeue `5` | `[6, 7]` | `[1, 2, 3, 4, 5]` |
+| 7 | Dequeue `6` | `[7]` | `[1, 2, 3, 4, 5, 6]` |
+| 8 | Dequeue `7` | `[]` | `[1, 2, 3, 4, 5, 6, 7]` |
+
+**Final Output:** `1, 2, 3, 4, 5, 6, 7`
+
+### Complexity
+
+- **Time Complexity:** `O(n)` — each node is enqueued and dequeued once.
+- **Space Complexity:** `O(w)` — where `w` is the maximum width of the tree (up to `n/2` in a complete binary tree).
+
+### Go Implementation
+
+```go
+func (node *TreeNode[T]) LevelOrderTraversal() {
+	if node == nil {
+		return
+	}
+
+	levelorder := []T{}
+	queue := Queue[T]{}
+	queue.Enqueue(node)
+
+	for len(queue.List) > 0 {
+		currentNode := queue.Dequeue()
+		levelorder = append(levelorder, currentNode.data)
+
+		if currentNode.left != nil {
+			queue.Enqueue(currentNode.left)
+		}
+		if currentNode.right != nil {
+			queue.Enqueue(currentNode.right)
+		}
+	}
+
+	fmt.Println(levelorder)
+}
+```
+---
+
+
+
+## Part 9: Iterative Pre-Order Traversal (DFS — DLR)
+
+Iterative pre-order traversal visits nodes in **Data → Left → Right** order using an explicit stack (`Stack[TreeNode[T]]` or `Stack[*TreeNode[T]]`). Because a stack is LIFO, push the **right** child before the **left** child so the left subtree is popped and processed first.
+
+### Example Tree
+
+```text
+           1
+         /   \
+        2     3
+       / \   / \
+      4   5 6   7
+```
+
+### Step-by-Step Trace
+
+| Step | Action | Stack (bottom → top) | Output So Far |
+| :--- | :--- | :--- | :--- |
+| 1 | Push root (`1`) | `[1]` | `[]` |
+| 2 | Pop `1`, push `3`, push `2` | `[3, 2]` | `[1]` |
+| 3 | Pop `2`, push `5`, push `4` | `[3, 5, 4]` | `[1, 2]` |
+| 4 | Pop `4` (no children) | `[3, 5]` | `[1, 2, 4]` |
+| 5 | Pop `5` (no children) | `[3]` | `[1, 2, 4, 5]` |
+| 6 | Pop `3`, push `7`, push `6` | `[7, 6]` | `[1, 2, 4, 5, 3]` |
+| 7 | Pop `6` (no children) | `[7]` | `[1, 2, 4, 5, 3, 6]` |
+| 8 | Pop `7` (no children) | `[]` | `[1, 2, 4, 5, 3, 6, 7]` |
+
+**Final Output:** `[1 2 4 5 3 6 7]`
+
+### Complexity
+
+- **Time Complexity:** `O(n)` — each node is pushed and popped once.
+- **Space Complexity:** `O(h)` — where `h` is the height of the tree (`O(log n)` if balanced, `O(n)` if skewed).
+
+### Go Implementation
+
+```go
+func (root *TreeNode[T]) PreOrderTraversal() {
+	if root == nil {
+		return
+	}
+
+	pre_order_iterative := []T{}
+	stack := &Stack[TreeNode[T]]{}
+
+	stack.PushItem(*root)
+
+	for len(stack.Items) != 0 {
+		top := stack.PeekItem()
+		stack.PopItem()
+		pre_order_iterative = append(pre_order_iterative, top.data)
+
+		if top.right != nil {
+			stack.PushItem(*top.right)
+		}
+		if top.left != nil {
+			stack.PushItem(*top.left)
+		}
+	}
+
+	fmt.Println(pre_order_iterative)
+}
+```
+
+## Part 10: Iterative In-Order Traversal (DFS — LDR)
+
+Iterative in-order traversal visits nodes in **Left → Data → Right** order using an explicit stack (`Stack[*TreeNode[T]]`). Dive all the way left from the current node, pop and record, then move to the right subtree.
+
+### Example Tree
+
+```text
+           1
+         /   \
+        2     3
+       / \   / \
+      4   5 6   7
+```
+
+### Step-by-Step Trace
+
+| Step | Action | Stack (bottom → top) | Output So Far |
+| :--- | :--- | :--- | :--- |
+| 1 | Dive left from `1` → `2` → `4` | `[1, 2, 4]` | `[]` |
+| 2 | Pop `4`, no right child | `[1, 2]` | `[4]` |
+| 3 | Pop `2`, move to right `5`, dive left (none) | `[1, 5]` | `[4, 2]` |
+| 4 | Pop `5`, no right child | `[1]` | `[4, 2, 5]` |
+| 5 | Pop `1`, move to right `3`, dive left to `6` | `[3, 6]` | `[4, 2, 5, 1]` |
+| 6 | Pop `6`, no right child | `[3]` | `[4, 2, 5, 1, 6]` |
+| 7 | Pop `3`, move to right `7`, dive left (none) | `[7]` | `[4, 2, 5, 1, 6, 3]` |
+| 8 | Pop `7`, no right child | `[]` | `[4, 2, 5, 1, 6, 3, 7]` |
+
+**Final Output:** `[4 2 5 1 6 3 7]`
+
+### Complexity
+
+- **Time Complexity:** `O(n)` — each node is pushed and popped once.
+- **Space Complexity:** `O(h)` — where `h` is the height of the tree (`O(log n)` if balanced, `O(n)` if skewed).
+
+### Go Implementation
+
+```go
+func (root *TreeNode[T]) InOrderTraversal() {
+	if root == nil {
+		return
+	}
+
+	var result []T
+	stack := Stack[*TreeNode[T]]{}
+	curr := root
+
+	for curr != nil || len(stack.Items) > 0 {
+		for curr != nil {
+			stack.PushItem(curr)
+			curr = curr.left
+		}
+
+		node, ok := stack.PopItem()
+		if !ok {
+			break
+		}
+
+		result = append(result, node.data)
+		curr = node.right
+	}
+
+	fmt.Println(result)
+}
+```
+
+---
+
+## Part 11: Iterative Post-Order Traversal (DFS — LRD)
+
+Iterative post-order traversal visits nodes in **Left → Right → Data** order. Using two stacks (`stack1` and `stack2`), push nodes in `Data → Right → Left` order onto `stack2`, then pop `stack2` to get `Left → Right → Data`.
+
+### Example Tree
+
+```text
+           1
+         /   \
+        2     3
+       / \   / \
+      4   5 6   7
+```
+
+### Step-by-Step Trace
+
+| Step | Action | Stack 1 (Processing) | Stack 2 (Reversed Output) |
+| :--- | :--- | :--- | :--- |
+| 1 | Push root (`1`) | `[1]` | `[]` |
+| 2 | Pop `1` → push `2, 3`; push `1` to Stack 2 | `[2, 3]` | `[1]` |
+| 3 | Pop `3` → push `6, 7`; push `3` to Stack 2 | `[2, 6, 7]` | `[1, 3]` |
+| 4 | Pop `7`; push `7` to Stack 2 | `[2, 6]` | `[1, 3, 7]` |
+| 5 | Pop `6`; push `6` to Stack 2 | `[2]` | `[1, 3, 7, 6]` |
+| 6 | Pop `2` → push `4, 5`; push `2` to Stack 2 | `[4, 5]` | `[1, 3, 7, 6, 2]` |
+| 7 | Pop `5`; push `5` to Stack 2 | `[4]` | `[1, 3, 7, 6, 2, 5]` |
+| 8 | Pop `4`; push `4` to Stack 2 | `[]` | `[1, 3, 7, 6, 2, 5, 4]` |
+
+**Final Output:** `[4 5 2 6 7 3 1]`
+
+### Complexity
+
+- **Time Complexity:** `O(n)` — each node is pushed and popped a constant number of times.
+- **Space Complexity:** `O(n)` — both stacks together hold up to `O(n)` nodes.
+
+### Go Implementation
+
+```go
+func (root *TreeNode[T]) PostOrderTraversal() {
+	if root == nil {
+		return
+	}
+
+	stack1 := &Stack[*TreeNode[T]]{}
+	stack2 := &Stack[*TreeNode[T]]{}
+
+	stack1.PushItem(root)
+
+	for len(stack1.Items) > 0 {
+		curr, ok := stack1.PopItem()
+		if !ok {
+			break
+		}
+		stack2.PushItem(curr)
+
+		if curr.left != nil {
+			stack1.PushItem(curr.left)
+		}
+		if curr.right != nil {
+			stack1.PushItem(curr.right)
+		}
+	}
+
+	result := make([]T, 0, len(stack2.Items))
+	for len(stack2.Items) > 0 {
+		curr, ok := stack2.PopItem()
+		if !ok {
+			break
+		}
+		result = append(result, curr.data)
+	}
+
+	fmt.Println(result)
+}
+```
+
 
