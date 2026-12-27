@@ -78,6 +78,7 @@
 | 4 | [delete_the_middle_node_of_a_linked_list](https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/)      | [delete_the_middle_node_of_a_linked_listd](https://github.com/niksha93/go_programing/tree/master/leet_code/delete_the_middle_node_of_a_linked_list)    |
 | 5 | [remove_linked_list_elements](https://leetcode.com/problems/remove-linked-list-elements)      | [remove_linked_list_elements](https://github.com/niksha93/go_programing/tree/master/leet_code/remove_linked_list_elements)   |
 | 6 | [linked-list-cycle](https://leetcode.com/problems/linked-list-cycle)      | linked-list-cycle](https://github.com/niksha93/go_programing/tree/master/leet_code/linked_list_cycle)   |
+| 7 | [lru-cache/](https://leetcode.com/problems/lru-cache/)      | lru-cache](https://github.com/niksha93/go_programing/tree/master/leet_code/lru-cache)   |
 
 
 9.  Binary Tree General
