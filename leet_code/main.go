@@ -24,6 +24,7 @@ import (
 	"Gorepo/go_code/leet_code/longest_substring_without_repeating_characters"
 	"Gorepo/go_code/leet_code/majority_element"
 	"Gorepo/go_code/leet_code/majority_element_ii"
+	"Gorepo/go_code/leet_code/maximum_depth_of_binary_tree"
 	"Gorepo/go_code/leet_code/maximum_subarray"
 	"Gorepo/go_code/leet_code/merge_intervals"
 	"Gorepo/go_code/leet_code/merge_sorted_array"
@@ -219,5 +220,24 @@ func main() {
 	}
 
 	fmt.Println("waytOClimb", climbing_stairs.WaytOClimb(8))
+
+	// Tree: [3, 9, 20, null, null, 15, 7]
+	//       3
+	//      / \
+	//     9  20
+	//       /  \
+	//      15   7
+	root := &maximum_depth_of_binary_tree.TreeNode{
+		Val:  3,
+		Left: &maximum_depth_of_binary_tree.TreeNode{Val: 9},
+		Right: &maximum_depth_of_binary_tree.TreeNode{
+			Val:   20,
+			Left:  &maximum_depth_of_binary_tree.TreeNode{Val: 15},
+			Right: &maximum_depth_of_binary_tree.TreeNode{Val: 7},
+		},
+	}
+
+	fmt.Println("Max depth:", maximum_depth_of_binary_tree.MaxDepth(root)) // Output: 3
+	fmt.Println("Empty tree:", maximum_depth_of_binary_tree.MaxDepth(nil)) // Output: 0
 
 }
