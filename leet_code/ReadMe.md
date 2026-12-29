@@ -67,6 +67,7 @@
 |--------------|-----------|------------|
 | 1 | [valid_parentheses](https://leetcode.com/problems/valid-parentheses)      | [valid_parentheses](https://github.com/niksha93/go_programing/tree/master/leet_code/valid_parentheses)    |
 | 2 | [implement_queue_using_stacks](https://leetcode.com/problems/implement-queue-using-stacks)      | [implement_queue_using_stacks](https://github.com/niksha93/go_programing/tree/master/leet_code/implement_queue_using_stackss)    |
+| 3 | [simplify_path](https://leetcode.com/problems/simplify-path)      | [simplify_path](https://github.com/niksha93/go_programing/tree/master/leet_code/simplify_path)    |
 
 8. Linked List
 
@@ -176,9 +177,9 @@
 
 
 
-r-29,27,439
+r-28,92,813
 
-p-48
+p-50
 
 
 

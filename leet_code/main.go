@@ -38,6 +38,7 @@ import (
 	"Gorepo/go_code/leet_code/reverse_integer"
 	"Gorepo/go_code/leet_code/rotate_array"
 	"Gorepo/go_code/leet_code/rotate_list"
+	"Gorepo/go_code/leet_code/simplify_path"
 	"Gorepo/go_code/leet_code/threesum"
 	"Gorepo/go_code/leet_code/two_sum"
 	"Gorepo/go_code/leet_code/valid_anagram"
@@ -239,5 +240,7 @@ func main() {
 
 	fmt.Println("Max depth:", maximum_depth_of_binary_tree.MaxDepth(root)) // Output: 3
 	fmt.Println("Empty tree:", maximum_depth_of_binary_tree.MaxDepth(nil)) // Output: 0
+
+	fmt.Println("SimplifyPath", simplify_path.SimplifyPath("/a/./b/../c"))
 
 }
