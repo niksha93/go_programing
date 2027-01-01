@@ -40,4 +40,20 @@ func main() {
 		}
 	}
 
+	prices := map[string]int{
+		"book": 100,
+		"car":  2000,
+	}
+
+	total := 0
+
+	for _, value := range prices {
+		total += value
+	}
+
+	fmt.Println("price of all items", total)
+
+	for key := range prices {
+		fmt.Println("key", key)
+	}
 }
