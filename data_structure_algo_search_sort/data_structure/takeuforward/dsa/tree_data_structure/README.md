@@ -806,3 +806,183 @@ func (root *TreeNode[T]) PreInPostTraversal() (pre, inOrder, post []T) {
 	return pre, inOrder, post
 }
 ```
+
+## Part 14: Maximum Depth (Height) of a Binary Tree
+
+Using the **node-count convention** from your earlier code (`nil` → `0`, single node → `1`), the maximum depth of a binary tree is the number of nodes along the longest path from the root down to a leaf.
+
+### Example Tree (from your `main()`)
+
+```text
+           1
+         /   \
+        2     3
+             / \
+            4   6
+           /
+          5
+
+```
+
+### Step-by-Step Trace
+
+| Node | `Left.MaxDepth()` | `Right.MaxDepth()` | `1 + max(lh, rh)` |
+| --- | --- | --- | --- |
+| `5` | `0` | `0` | `1` |
+| `4` | `1` (`5`) | `0` | `2` |
+| `6` | `0` | `0` | `1` |
+| `3` | `2` (`4`) | `1` (`6`) | `3` |
+| `2` | `0` | `0` | `1` |
+| `1` (root) | `1` (`2`) | `3` (`3`) | **`4`** |
+
+### Complexity
+
+* **Time Complexity:** `O(n)` — visits each node once.
+* **Space Complexity:** `O(h)` — recursion call stack, where `h` is the tree height (`O(log n)` if balanced, `O(n)` if skewed).
+
+### Go Implementation (Your Shared Code)
+
+```go
+func (root *TreeNode[T]) MaxDepth() int {
+	if root == nil {
+		return 0
+	}
+
+	lh := root.Left.MaxDepth()
+	rh := root.Right.MaxDepth()
+
+	return 1 + max(lh, rh)
+}
+
+```
+
+### Convention Note (Edges vs. Nodes)
+
+* **Node count (this implementation):** empty tree = `0`, single node = `1`.
+* **Edge count (Part 1–2 notes):** empty tree = `-1`, single node = `0` — in that convention, the result is `MaxDepth() - 1` for non-empty trees.
+
+
+
+## Part 15: Check if a Binary Tree is Height-Balanced
+
+A binary tree is **height-balanced** if, for **every** node, the heights of its left and right subtrees differ by at most `1` (using the **node-count convention** from Part 14: `nil` → `0`, single node → `1`).
+
+$$\vert{}h(\text{left}) - h(\text{right})\vert{} \le 1$$
+
+### Example Trees
+
+**Balanced (`true`):**
+
+```text
+           3
+         /   \
+        9     20
+             /  \
+            15   7
+
+```
+
+At `3`: `lh = 1`, `rh = 2`, `|1 - 2| = 1` (and both subtrees are balanced).
+
+**Unbalanced (`false`):**
+
+```text
+           1
+         /   \
+        3     2
+       / \
+      5   4
+     / \
+    7   6
+
+```
+
+At `1`: `lh = 3`, `rh = 1`, `|3 - 1| = 2 > 1`.
+
+---
+
+### Approach 1: Top-Down (Recomputing Height)
+
+Check the height difference at the current node, then recursively check both subtrees. Simple to read, but **fixes the one-sided bug** from your earlier `check_balanced_b_tree()` by checking both `diff < -1 || diff > 1`.
+
+#### Complexity
+
+* **Time Complexity:** $O(n^2)$ worst case (skewed tree recomputes heights repeatedly).
+* **Space Complexity:** $O(h)$ recursion stack.
+
+#### Go Implementation
+
+```go
+func (root *TreeNode[T]) IsBalancedTopDown() bool {
+	if root == nil {
+		return true
+	}
+
+	lh := root.Left.MaxDepth()
+	rh := root.Right.MaxDepth()
+
+	diff := lh - rh
+	if diff < -1 || diff > 1 {
+		return false
+	}
+
+	return root.Left.IsBalancedTopDown() && root.Right.IsBalancedTopDown()
+}
+
+```
+
+---
+
+### Approach 2: Bottom-Up (Single Pass — Recommended)
+
+Compute subtree height and balance together in one post-order pass. Return `-1` as a sentinel meaning **"unbalanced"** so failures short-circuit immediately.
+
+#### Step-by-Step Trace (Unbalanced Example)
+
+| Node | Left Height | Right Height | Check / Returned Value |
+| --- | --- | --- | --- |
+| `7`, `6` | `0`, `0` | `0`, `0` | `1`, `1` |
+| `5` | `1` | `1` | `2` |
+| `4` | `0` | `0` | `1` |
+| `3` | `2` | `1` | `3` |
+| `2` | `0` | `0` | `1` |
+| `1` (root) | `3` | `1` | `|3 - 1| = 2 > 1` → **`-1` (unbalanced)** |
+
+#### Complexity
+
+* **Time Complexity:** $O(n)$ — each node is visited once.
+* **Space Complexity:** $O(h)$ recursion stack (`O(log n)` balanced, `O(n)` skewed).
+
+#### Go Implementation
+
+```go
+func (root *TreeNode[T]) IsBalanced() bool {
+	return root.checkHeight() != -1
+}
+
+func (root *TreeNode[T]) checkHeight() int {
+	if root == nil {
+		return 0
+	}
+
+	lh := root.Left.checkHeight()
+	if lh == -1 {
+		return -1
+	}
+
+	rh := root.Right.checkHeight()
+	if rh == -1 {
+		return -1
+	}
+
+	diff := lh - rh
+	if diff < -1 || diff > 1 {
+		return -1
+	}
+
+	return 1 + max(lh, rh)
+}
+
+```
+
+*(Note: Keep your `TreeNode[T]` fields—`Left` and `Right`—consistent with Part 14 so both `MaxDepth()` and `IsBalanced()` compile together.)*
